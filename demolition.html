@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Demolition Services - MOSSO</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #fff;
+      color: #1a1a1a;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      z-index: 1000;
+      backdrop-filter: none;
+      transition: all 0.3s ease;
+      background: transparent;
+      height: 100px;
+    }
+
+    header.scrolled {
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      height: 150px;
+      margin-bottom: -75px;
+      transition: height 0.3s ease;
+      object-fit: contain;
+    }
+
+    header.scrolled .logo img {
+      height: 50px;
+      margin-bottom: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+      font-weight: 600;
+          margin-right: -199px;
+
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.3s;
+      position: relative;
+      text-transform: uppercase;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #f58220;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover::after,
+    nav ul li a.active::after {
+      width: 100%;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #f58220;
+    }
+
+    .call-btn {
+      background: #f58220;
+      padding: 6px 11px;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: larger;
+      margin-left: 171px;
+    }
+
+    .call-btn:hover {
+      background: #ff7722;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(245, 130, 32, 0.4);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .mobile-menu-btn span {
+      width: 28px;
+      height: 3px;
+      background: #fff;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu-btn.active span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .mobile-menu-btn.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .mobile-menu-btn.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(8px, -8px);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .demo-hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      background: linear-gradient(135deg, #000000 0%, #000000e6 0%),
+                  url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .demo-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.1), transparent);
+    }
+
+    .demo-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: 0 20px;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .demo-hero-badge {
+      background: white;
+      color: #1a1a1a;
+      display: inline-block;
+      padding: 20px 60px;
+      border-radius: 60px;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      margin-bottom: 30px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      animation: scaleIn 0.8s ease forwards;
+    }
+
+    .demo-hero-text {
+      color: white;
+      font-size: clamp(16px, 2.5vw, 20px);
+      line-height: 1.8;
+      font-weight: 400;
+      max-width: 750px;
+      margin: 0 auto;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ===== SEARCH SECTION ===== */
+    .search-section {
+      background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+      padding: clamp(60px, 10vw, 100px) 5%;
+    }
+
+    .search-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .search-title {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+
+    .title-underline {
+      width: 120px;
+      height: 5px;
+      background: linear-gradient(90deg, #ff6600, #ff8833);
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 0;
+      background: white;
+      border-radius: 60px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      border: 2px solid #f0f0f0;
+      transition: all 0.3s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: #ff6600;
+      box-shadow: 0 15px 50px rgba(255, 102, 0, 0.2);
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 18px 30px;
+      border: none;
+      font-size: 16px;
+      outline: none;
+      background: transparent;
+    }
+
+    .search-btn {
+      background: linear-gradient(135deg, #ff6600, #ff8833);
+      color: white;
+      padding: 18px 40px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .search-btn:hover {
+      background: linear-gradient(135deg, #ff7722, #ff9944);
+      transform: scale(1.05);
+    }
+
+    .search-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* ===== DEMOLITION BLOCKS ===== */
+    .demolition-section {
+      padding: 80px 5%;
+      background: #fff;
+    }
+
+    .demo-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      padding: clamp(40px, 6vw, 80px);
+      margin-bottom: 40px;
+      border-radius: 30px;
+      box-shadow: 0 10px 50px rgba(0, 0, 0, 0.08);
+      transition: all 0.4s ease;
+    }
+
+    .demo-block:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .demo-orange {
+      background: linear-gradient(135deg, #ff6600, #ff8833);
+      color: #fff;
+    }
+
+    .demo-white {
+      background: #fff;
+      color: #1a1a1a;
+      border: 2px solid #f0f0f0;
+    }
+
+    .demo-text h2 {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .demo-text p {
+      font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.7;
+      opacity: 0.95;
+      margin-bottom: 25px;
+    }
+
+    .visit-btn {
+      padding: 14px 35px;
+      border-radius: 50px;
+      border: none;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 20px;
+    }
+
+    .demo-orange .visit-btn {
+      background: #fff;
+      color: #ff6600;
+    }
+
+    .demo-white .visit-btn {
+      background: linear-gradient(135deg, #ff6600, #ff8833);
+      color: #fff;
+    }
+
+    .visit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .demo-img img {
+      width: 100%;
+      height: auto;
+      border-radius: 58px;
+      object-fit: cover;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      transition: all 0.4s ease;
+    }
+
+    .demo-img img:hover {
+      transform: scale(1.05);
+    }
+
+    /* ===== SECTION 3 ===== */
+    .section3 {
+      padding: 80px 5%;
+      background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+    }
+
+    .s3-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .s3-box, .s3-wide {
+      background: #fff;
+      border-left: 5px solid #ff6600;
+      padding: clamp(25px, 4vw, 40px);
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .s3-box:hover, .s3-wide:hover {
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      transform: translateY(-5px);
+    }
+
+    .s3-wide {
+      margin-bottom: 40px;
+    }
+
+    .s3-box h2, .s3-wide h2 {
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 800;
+      margin-bottom: 15px;
+      color: #1a1a1a;
+    }
+
+    .s3-box p, .s3-wide p {
+      font-size: clamp(14px, 1.5vw, 16px);
+      line-height: 1.7;
+      color: #555;
+    }
+
+    .s3-box span, .s3-wide span {
+      color: #ff6600;
+      font-weight: 700;
+    }
+
+    .s3-box ul, .s3-wide ul {
+      margin: 15px 0;
+      padding-left: 25px;
+    }
+
+    .s3-box ul li, .s3-wide ul li {
+      font-size: clamp(14px, 1.5vw, 16px);
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    .s3-list {
+      columns: 2;
+      column-gap: 40px;
+    }
+
+    .s3-grid3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .s3-card {
+      background: #fff;
+      border-left: 5px solid #ff6600;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .s3-card span {
+      color: #ff6600;
+      font-weight: 700;
+    }
+
+    .s3-card:hover {
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      transform: translateY(-5px);
+    }
+
+    .s3-card h3 {
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 800;
+      margin-bottom: 15px;
+      color: #1a1a1a;
+    }
+
+    /* ===== SECTION 4 ===== */
+    .section4 {
+      background: linear-gradient(135deg, #ff6600, #ff8833);
+      padding: 80px 5% 0;
+      text-align: center;
+    }
+
+    .s4-title {
+      background: #fff;
+      padding: 18px 40px;
+      font-size: clamp(18px, 2.5vw, 26px);
+      font-weight: 800;
+      border-radius: 60px;
+      width: fit-content;
+      margin: 0 auto 50px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      color: #1a1a1a;
+    }
+
+    .s4-top-grid {
+      display: flex;
+      gap: 45px;
+      padding: 0 0 50px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.5) transparent;
+    }
+
+    .s4-top-grid::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .s4-top-grid::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    .s4-top-grid::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 10px;
+    }
+
+    .s4-item {
+      flex: 0 0 auto;
+      position: relative;
+      width: clamp(100px, 15vw, 130px);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .s4-item:hover {
+      transform: translateY(-10px);
+    }
+
+    .s4-item img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .s4-text {
+      position: absolute;
+      bottom: 12px;
+      left: 15px;
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+      letter-spacing: 0.5px;
+    }
+
+    .s4-texts {
+      position: absolute;
+      bottom: 12px;
+      left: 5px;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+      letter-spacing: 0.5px;
+    }
+
+    .s4-services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      background: #f8f9fa;
+      padding: 60px 5%;
+      gap: 40px;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .s4-service {
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .s4-service:hover {
+      transform: scale(1.1);
+    }
+
+    .s4-circle {
+      width: clamp(100px, 15vw, 130px);
+      height: clamp(100px, 15vw, 130px);
+      border-radius: 50%;
+      border: 4px solid #ff6600;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 15px;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .s4-service:hover .s4-circle {
+      background: linear-gradient(135deg, #ff6600, #ff8833);
+      border-color: white;
+    }
+
+    .s4-circle img {
+      width: 60%;
+      height: 60%;
+      object-fit: contain;
+    }
+
+    .s4-service p {
+      font-size: clamp(14px, 1.8vw, 18px);
+      font-weight: 700;
+      line-height: 1.3;
+      color: #1a1a1a;
+    }
+
+    /* Footer */
+     .footer-section {
+      background: linear-gradient(135deg, #ff6600 0%, #ff8833 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url('assets/228d584111887ae5728baee2eac2c2ca55f84348.webp');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .footer-top-banner {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 15px 40px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-banner-text {
+      font-size: 18px;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .footer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 60px 40px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 60px;
+      position: relative;
+      z-index: 1;
+      align-items: start;
+    }
+
+    .footer-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .logo-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mosso img {
+      height: auto;
+      width: 116px;
+      margin-top: -47px;
+    }
+
+    .footer-tagline {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #ffffff;
+      font-weight: 500;
+      margin: 0px 0;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      width: 50px;
+      height: 50px;
+      background: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      color: #ff6600;
+    }
+
+    .social-link:hover {
+      transform: translateY(-5px) rotate(5deg);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 16px;
+      color: white;
+    }
+
+    .contact-icon {
+      width: 24px;
+      height: 24px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .footer-divider {
+      width: 250px;
+      height: 3px;
+      background: white;
+      margin: 20px 0;
+    }
+
+    .footer-cta-title {
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #ffffff;
+      margin: 0 0 10px 0;
+    }
+
+    .footer-cta-subtitle {
+      font-size: 16px;
+      color: white;
+      margin: 0 0 20px 0;
+    }
+
+    .footer-newsletter {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 18px 24px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .newsletter-btn {
+      background: transparent;
+      color: white;
+      padding: 18px 35px;
+      border: 3px solid white;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .newsletter-btn:hover {
+      background: white;
+      color: #ff6600;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 25px 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 40px;
+      justify-content: flex-start;
+    }
+
+    .footer-nav-link {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .footer-nav-link.active,
+    .footer-nav-link:hover {
+      color: #ffe5cc;
+    }
+
+    /* ===== MOBILE & TABLET RESPONSIVE ===== */
+    
+    /* Tablet View */
+    @media (max-width: 1024px) {
+      header {
+        padding: 15px 30px;
+        height: 80px;
+      }
+
+      .search-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .demo-block {
+        gap: 40px;
+        padding: 40px 30px;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .s3-list {
+        columns: 1;
+      }
+    }
+
+    /* Mobile View */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+        height: 70px;
+      }
+
+      header.scrolled .logo img {
+        height: 40px;
+      }
+
+      .logo img {
+        height: 100px;
+        margin-bottom: -50px;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: linear-gradient(135deg, #000000e6, #000000f2);
+        backdrop-filter: blur(10px);
+        transition: right 0.3s ease;
+        padding-top: 100px;
+        z-index: 999;
+      }
+
+      nav.active {
+        right: 0;
+      }
+
+      nav ul {
+        flex-direction: column;
+        padding: 0 30px;
+        gap: 25px;
+      }
+
+      nav ul li a {
+        font-size: 18px;
+        display: block;
+        padding: 10px 0;
+      }
+
+       .call-btn .call-number {
+  display: none;
+}
+
+       @media (min-width: 768px) {
+  .call-btn .call-number {
+    display: inline;
+  }
+
+  .call-btn i {
+    margin-right: 8px;
+  }
+}
+
+      .mobile-menu-btn {
+        display: flex;
+        position: relative;
+        z-index: 1002;
+      }
+
+      .demo-hero {
+        min-height: 500px;
+      }
+
+      .demo-hero-badge {
+        padding: 15px 40px;
+        font-size: 32px;
+      }
+
+      .search-title {
+        font-size: 28px;
+      }
+
+      .search-box {
+        flex-direction: column;
+        border-radius: 15px;
+      }
+
+      .search-btn {
+        width: 100%;
+        justify-content: center;
+        border-radius: 0 0 15px 15px;
+      }
+
+      .demo-block {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 30px 20px;
+      }
+
+      .demo-block:nth-child(2) .demo-img {
+        order: -1;
+      }
+
+      .demo-img img {
+        border-radius: 20px;
+      }
+
+      .s3-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .s3-grid3 {
+        grid-template-columns: 1fr;
+      }
+
+      .s4-title {
+        padding: 15px 25px;
+        font-size: 20px;
+      }
+
+      .s4-services {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 40px 20px;
+        gap: 30px;
+      }
+
+      .s4-circle {
+        width: 90px;
+        height: 90px;
+      }
+
+      .s4-service p {
+        font-size: 14px;
+      }
+
+      .footer-cta-title {
+        font-size: 28px;
+      }
+
+      .footer-newsletter {
+        flex-direction: column;
+      }
+
+      .newsletter-btn {
+        width: 100%;
+      }
+
+      .footer-nav {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .footer-divider {
+        width: 100%;
+        margin: 30px 0;
+      }
+    }
+
+    /* Small Mobile */
+    @media (max-width: 480px) {
+      header {
+        padding: 10px 15px;
+        height: 60px;
+      }
+
+      .logo img {
+        height: 80px;
+        margin-bottom: -40px;
+      }
+
+      .demo-hero-badge {
+        padding: 12px 30px;
+        font-size: 24px;
+        letter-spacing: 2px;
+      }
+
+      .demo-hero-text {
+        font-size: 14px;
+        padding: 0 20px;
+      }
+
+      .search-section {
+        padding: 40px 15px;
+      }
+
+      .search-title {
+        font-size: 22px;
+      }
+
+      .demolition-section {
+        padding: 40px 15px;
+      }
+
+      .demo-text h2 {
+        font-size: 20px;
+      }
+
+      .demo-text p {
+        font-size: 14px;
+      }
+
+      .section3 {
+        padding: 40px 15px;
+      }
+
+      .s3-box, .s3-wide, .s3-card {
+        padding: 20px;
+      }
+
+      .section4 {
+        padding: 40px 15px 0;
+      }
+
+      .s4-item {
+        width: 100px;
+      }
+
+      .s4-item img {
+        height: 100px;
+      }
+
+      .s4-text {
+        font-size: 14px;
+        left: 10px;
+      }
+
+      .s4-texts {
+        font-size: 12px;
+      }
+
+      .s4-services {
+        gap: 20px;
+        padding: 30px 15px;
+      }
+
+      .footer-container {
+        padding: 40px 20px;
+      }
+
+      .footer-banner-text {
+        font-size: 14px;
+      }
+
+      .footer-cta-title {
+        font-size: 24px;
+      }
+
+      .footer-cta-subtitle {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="assets/logo.webp" alt="Mosso logo">
+    </div>
+    <nav id="navMenu">
+      <ul>
+        <li><a href="index.html" class="nav-link">HOME</a></li>
+        <li><a href="#" class="active nav-link">DEMOLITION</a></li>
+        <li><a href="dumpster-rental.html" class="nav-link">DUMPSTER RENTAL</a></li>
+        <li><a href="booking.html" class="nav-link">BOOKING</a></li>
+        <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+      </ul>
+    </nav>
+    <a href="tel:6508805416" class="call-btn">
+  <i class="fa-solid fa-phone"></i>
+  <span class="call-number">(650)880-5416</span>
+</a>
+    
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="demo-hero">
+    <div class="demo-hero-content">
+      <div class="demo-hero-badge">
+        DEMOLITION
+      </div>
+      <p class="demo-hero-text">
+       Demolition Services have been involved in a vast range of projects across the US. 
+       Working on behalf of many private companies and local authorities we have led successful projects across the full range of our services.
+      </p>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section class="search-section">
+    <div class="search-container">
+      <div class="search-left">
+        <h2 class="search-title">Affordable Interior & Exterior Demolition Services Bay Area</h2>
+        <div class="title-underline"></div>
+      </div>
+      <div class="search-right">
+        <div class="search-box">
+          <input type="text" placeholder="Enter Search Keyword" class="search-input">
+          <button class="search-btn">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            Search
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demolition Blocks -->
+  <section class="demolition-section">
+    <div class="demo-block demo-orange">
+      <div class="demo-text">
+        <h2>DEMOLITION SERVICES</h2>
+        <p>
+          Expertise help us to offer affordable residential and commercial - Interior & Exterior Demolition services for the SF Bay Area, Marin, 
+          Alameda, Contra Costa and Peninsula Bay Area, 
+          full and partial demolition, done by experienced and well trained demo crew.
+        </p>
+        <button class="visit-btn">Visit now</button>
+      </div>
+      <div class="demo-img">
+        <img src="assets/Mask group.webp" alt="Demolition work">
+      </div>
+    </div>
+
+    <div class="demo-block demo-white">
+      <div class="demo-img">
+        <img src="assets/Mask group (1).webp" alt="Construction site">
+      </div>
+      <div class="demo-text">
+        <h2>WE FINISH ALL OUR DEMOLITION</h2>
+        <p>
+          Projects on-time & within schedule due to our expertise in dumpster hauling, 
+          we are always able to streamline your demolition services to the maximum, saving time and money!
+        </p>
+        <button class="visit-btn">Visit now</button>
+      </div>
+    </div>
+
+    <div class="demo-block demo-orange">
+      <div class="demo-text">
+        <h2>YOUR DEMOLITION</h2>
+        <p>
+          Remodeling or renovation site is kept clean and safe for everybody, safety is number 1 on all our projects, 
+          our workers are ready to get the job done right and efficiently.
+        </p>
+        <button class="visit-btn">Visit now</button>
+      </div>
+      <div class="demo-img">
+        <img src="assets/Mask group (2).webp" alt="Safety equipment">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 - Services Grid -->
+  <section class="section3">
+    <div class="s3-grid">
+      <div class="s3-box">
+        <h2>DEMOLITION SERVICES FOR THE BAY AREA</h2>
+        <p><span>Affordable Residential</span> and Commercial Demolition Services in the San Francisco Bay Area. Our demolition company provides 
+        professional residential and commercial demolition services, specializing in Select Demolition & Deconstruction<br>
+        We offer a full range of demolition services from whether you need demolition services for remodeling and renovation, 
+        construction or site preparation, interior or exterior demolition services throughout the San Francisco Bay Area.
+        </p>
+        <button class="visit-btn">Visit now</button>
+      </div>
+
+      <div class="s3-box">
+        <h2>RESIDENTIAL DEMOLITION SERVICES BAY AREA</h2>
+        <p><span>Our home demolition</span> crew is experienced and can provide comprehensive and affordable 
+        demo services that fit your budget. We carefully identify and remove salvageable items like light 
+        fixtures and copper or other valuable materials.<br>
+        We're a full service demolition company offering dumpster rentals and debris hauling,
+        we'll make sure all debris are hauled away and recycled accordingly, we're an Eco-Friendly Demolition company in the SF Bay Area.
+        </p>
+        <button class="visit-btn">Visit now</button>
+      </div>
+    </div>
+
+    <div class="s3-grid">
+      <div class="s3-box">
+        <h2>AFFORDABLE COMMERCIAL DEMOLITION SERVICES</h2>
+        <p><span>Our demolition</span> team is able to demolish any building structure, as well as perform selective or deconstruction demolition work, 
+        preserving the structural integrity of surrounding areas, great to save materials that canter be reused or sold<br>
+        We can safely demolish large structures, preserving selected parts of the building or a complete tear down, 
+        Mosso Demolition Bay Area is your local trusted demolition company that offers you great and affordable rates and gets the work done, safely efficiently!
+        </p>
+        <button class="visit-btn">Visit now</button>
+      </div>
+
+      <div class="s3-box">
+        <h2>COMMERCIAL INTERIOR DEMOLITION SERVICES</h2>
+        <ul>
+          <li>Shed Demolition </li>
+          <li>Kitchen Demolition</li>
+          <li>Bathroom Demolition</li>
+          <li>Driveway Demolition</li>
+          <li>Full house demolition</li>
+        </ul>
+        <button class="visit-btn">Visit now</button>
+      </div>
+    </div>
+
+    <div class="s3-wide">
+      <h2>DECONSTRUCTION SERVICES SF BAY AREA</h2>
+      <p><span>Deconstruction</span> consists of precise demolition and dismantling of a building or structure—
+      a process that requires expertise and a well-trained demolition crew. The main purpose is salvaging most 
+      materials for reuse or sale.<br>
+      Items such as reusable lumber from residential deconstruction are carefully dismantled to maximize the 
+      reusable portion. <br>
+      Concrete and brick spoils are usually recycled into new construction materials. Many 
+      homeowners prefer deconstruction as an environmentally responsible way to get the job done while putting 
+      cash back in their pocket.
+      </p>
+      <button class="visit-btn">Visit now</button>
+    </div>
+
+    <div class="s3-wide">
+      <h2>AFFORDABLE DEMOLITION CONTRACTOR SF BAY AREA</h2>
+      <p><span>A typical</span> deconstruction saves an average of 80% of the structure, it is a process that will cost you more, but there are clear advantages, the owner receives a tax deduction that balances off the cost of deconstruction. 
+When deconstructing is needed, the project duration will be longer, we must be very careful and work slower, you can trust Mosso Demolition Bay Area to handle all aspects of your deconstruction with extreme accuracy and total safety!<br>
+      Our demolition company is licensed, insured and bonded in the state of California, we guarantee compliance with all state regulations. <br>
+      Our demolition team can handle a wide variety of demolition work for any type of remodeling or renovation.
+      </p>
+      <button class="visit-btn">Visit now</button>
+    </div>
+
+    <div class="s3-wide">
+      <h2>RESIDENTIAL DEMOLITION SERVICE BAY AREA</h2>
+      <p><span>Residential demolition</span> service is typically done on structures that are too old, usually for renovation, remodeling or a new construction,  where a totally new structure will be built in place<br><br>
+      <span>Older houses</span> certainly contain harmful asbestos, lead, and mercury, and it is a safe measure to to demolish it for a new home construction.<br><br>
+      <span>Our affordable</span> demolition contractor services for the San Francisco Bay Area, are ideal for houses that pose health, safety, or environmental risk, and a must be demolished to prevent costly citations or even undesired accidents.<br><br>
+      <span>Call Mosso Demolition</span> Bay Area for your Free on-site estimate today!
+      </p>
+      <button class="visit-btn">Visit now</button>
+    </div>
+
+    <div class="s3-wide">
+      <h2>RESIDENTIAL DEMOLITION SERVICES WE OFFER:</h2>
+      <ul class="s3-list">
+        <li>INTERIOR DEMOLITION</li>
+        <li>EXTERIOR DEMOLITION</li>
+        <li>FULL HOUSE DEMOLITION</li>
+        <li>KITCHEN DEMOLITION</li>
+        <li>BATHROOM DEMOLITION</li>
+        <li>DECK/PATIO DEMOLITION</li>
+        <li>SHED DEMOLITION</li>
+        <li>ASPHALT DEMOLITION</li>
+        <li>TRAILER/MOBILE DEMO</li>
+      </ul>
+      <p><span>Mosso Demolition Bay</span> Area is proud to offer the following services:</p>
+      <button class="visit-btn">Visit now</button>
+    </div>
+
+    <div class="s3-grid3">
+      <div class="s3-card">
+        <h3>FULL OR PARTIAL BUILDING WRECKING</h3>
+        <p><span>Complete Removal</span> of one or more structures, in their entirety, residential or commercial, we'll also haul out all demolition debris from your property!
+           Services such as Dumpster Rentals to streamline our work progress are also available.</p>
+        <button class="visit-btn">Visit now</button>
+      </div>
+
+      <div class="s3-card">
+        <h3>BUILDING STRIP OUT</h3>
+        <p><span>Complete demolition</span>  and removal of all interior fixtures, partitions, demising walls, and build out, in commercial or residential buildings.
+Complete Interior Demolition</p><br>
+<p><span>Precise professional </span>interior demolition services for any residential or commercial building, we'll get your property ready for your renovation or remodeling project.</p>
+        <button class="visit-btn">Visit now</button>
+      </div>
+
+      <div class="s3-card">
+        <h3>SELECTIVE DEMOLITION</h3>
+        <p><span>Selective demolition</span> services for a targeted area, demolition service of one or more parts of a building structure, while keeping the surrounding area safe and unaffected.</p> <br>
+        <p><span>If you have a</span> demolition need that is not listed - Give us a call... - Chances are, we will be able to do it! Visits for estimates are free of any charges!</p>
+        <button class="visit-btn">Visit now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4 - Gallery & Services -->
+  <section class="section4">
+    <div class="s4-title">
+      COST-EFFECTIVE DEMOLITION SERVICES FOR THE BAY AREA
+    </div>
+
+    <div class="s4-top-grid">
+      <div class="s4-item">
+        <img src="assets/Rectangle 118.webp" alt="Decks">
+        <div class="s4-text">Decks</div>
+      </div>
+      <div class="s4-item">
+        <img src="assets/Rectangle 119.webp" alt="Fences">
+       <div class="s4-text">Fences</div>
+      </div>
+      <div class="s4-item">
+        <img src="assets/Rectangle 120.webp" alt="Concrete">
+       <div class="s4-text">Concrete</div>
+      </div>
+      <div class="s4-item">
+        <img src="assets/Rectangle 121.webp" alt="Hot Tubs">
+         <div class="s4-text">Hot Tubs</div>
+      </div>
+      <div class="s4-item">
+        <img src="assets/Rectangle 122.webp" alt="Pools">
+        <div class="s4-text">Above Ground Pools</div>
+      </div>
+      <div class="s4-item">
+        <img src="assets/Rectangle 123.webp" alt="Sheds">
+        <div class="s4-text">Sheds</div>
+      </div>
+      <div class="s4-item">
+        <img src="assets/Rectangle 124.webp" alt="Kitchens">
+       <div class="s4-text">Kitchens & Bathrooms</div>
+      </div>
+      <div class="s4-item">
+        <img src="assets/Rectangle 125.webp" alt="Demolition">
+         <div class="s4-texts">Interior/Exterior Demolition</div>
+      </div>
+    </div>
+
+    <div class="s4-services">
+      <div class="s4-service">
+        <div class="s4-circle">
+          <i class="fa-solid fa-hammer" style="font-size: 50px; color: #ff6600;"></i>
+        </div>
+        <p>Demolition<br>Services</p>
+      </div>
+
+      <div class="s4-service">
+        <div class="s4-circle">
+          <i class="fa-solid fa-dumpster" style="font-size: 50px; color: #ff6600;"></i>
+        </div>
+        <p>Dumpster<br>Rentals</p>
+      </div>
+
+      <div class="s4-service">
+        <div class="s4-circle">
+          <i class="fa-solid fa-truck" style="font-size: 50px; color: #ff6600;"></i>
+        </div>
+        <p>Hauling<br>Services</p>
+      </div>
+
+      <div class="s4-service">
+        <div class="s4-circle">
+          <i class="fa-solid fa-file-invoice-dollar" style="font-size: 50px; color: #ff6600;"></i>
+        </div>
+        <p>Free<br>Estimates</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+   <footer class="footer-section">
+    <div class="footer-top-banner">
+      <p class="footer-banner-text">Junk Removal and Dumpster Rental Services to the entire Bay Area</p>
+    </div>
+    
+    <div class="footer-container">
+      <div class="footer-left">
+        <div class="footer-logo">
+          <div class="logo-wrapper">
+            <span class="logo-mosso"><img src="assets/91f9305650ed512f3ef0c66f76d79a5e9d5f319f.webp" alt=""></span>
+          </div>
+        </div>
+        
+        <p class="footer-tagline">
+Leading Demolition Company Serving Foster City, San Mateo, Belmont, San Carlos, Redwood City, Burlingame, Millbrae, Hillsborough, Palo Alto, Menlo Park, Daly City, South San Francisco, and the Greater Bay Area.        </p>
+        
+        <div class="footer-social">
+          <a href="https://www.instagram.com/mossodemolition/" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/mossodemolition/" class="social-link"><i class="fab fa-facebook"></i></a>
+          <a href="https://youtube.com/@mossodemolition?si=y2ImmklP--AJ08hv" class="social-link"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-center">
+        <div class="footer-contact">
+          <div class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3" fill="#ff6600"></circle>
+            </svg>
+            <span>Foster City, CA</span>
+          </div>
+          <div class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="M3 7l9 6 9-6" fill="none" stroke="#ff6600" stroke-width="2"></path>
+            </svg>
+            <span>mossodemolition@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>(650)880-5416</span>
+          </div>
+        </div>
+        
+        <div class="footer-divider"></div>
+      </div>
+      
+      <div class="footer-right">
+        <h3 class="footer-cta-title">Let's build a future together with us !</h3>
+        <p class="footer-cta-subtitle">Subscribe to our news and get a discount on the first service.</p>
+        
+        <div class="footer-newsletter">
+          <input type="email" placeholder="Email" class="newsletter-input">
+          <button class="newsletter-btn">START NOW</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <nav class="footer-nav">
+        <a href="#" class="footer-nav-link active">HOME</a>
+        <a href="demolition.html" class="footer-nav-link">DEMOLITION</a>
+        <a href="dumpster-rental.html" class="footer-nav-link">DUMPSTER RENTAL</a>
+        <a href="booking.html" class="footer-nav-link">BOOKING</a>
+        <a href="contact.html" class="footer-nav-link">CONTACT</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navMenu = document.getElementById('navMenu');
+    const body = document.body;
+
+    mobileMenuBtn.addEventListener('click', function() {
+      this.classList.toggle('active');
+      navMenu.classList.toggle('active');
+      
+      // Prevent body scroll when menu is open
+      if (navMenu.classList.contains('active')) {
+        body.style.overflow = 'hidden';
+      } else {
+        body.style.overflow = '';
+      }
+    });
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('nav ul li a').forEach(link => {
+      link.addEventListener('click', function() {
+        mobileMenuBtn.classList.remove('active');
+        navMenu.classList.remove('active');
+        body.style.overflow = '';
+      });
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', function(event) {
+      const isClickInsideMenu = navMenu.contains(event.target);
+      const isClickOnButton = mobileMenuBtn.contains(event.target);
+      
+      if (!isClickInsideMenu && !isClickOnButton && navMenu.classList.contains('active')) {
+        mobileMenuBtn.classList.remove('active');
+        navMenu.classList.remove('active');
+        body.style.overflow = '';
+      }
+    });
+
+    // Search functionality
+    const searchBtn = document.querySelector('.search-btn');
+    const searchInput = document.querySelector('.search-input');
+
+    searchBtn.addEventListener('click', function() {
+      const searchTerm = searchInput.value.trim();
+      if (searchTerm === '') {
+        alert('Please enter a search keyword');
+        return;
+      }
+      console.log('Searching for:', searchTerm);
+    });
+
+    searchInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        searchBtn.click();
+      }
+    });
+    document.querySelectorAll(".visit-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    window.location.href = "contact.html";
+  });
+});
+
+  </script>
+</body>
+</html>

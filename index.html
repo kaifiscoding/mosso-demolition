@@ -1,0 +1,3288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MOSSO Demolition</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #111;
+      overflow-x: hidden;
+    }
+
+    /* Header Styles */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      z-index: 1000;
+      backdrop-filter: none;
+      transition: all 0.3s ease;
+      background: transparent;
+      height: 100px;
+    }
+
+    header.scrolled {
+      background: rgba(0, 0, 0, 0.9);
+      padding: 15px 60px;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      height: 150px;
+      margin-bottom: -75px;
+      transition: height 0.3s ease;
+      object-fit: contain;
+    }
+
+    header.scrolled .logo img {
+      height: 50px;
+      margin-bottom: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+      font-weight: 600;
+          margin-right: -199px;
+
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.3s;
+      position: relative;
+      text-transform: uppercase;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #f58220;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #f58220;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover::after,
+    nav ul li a.active::after {
+      width: 100%;
+    }
+
+    .call-btn {
+      background: #f58220;
+      padding: 6px 11px;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: larger;
+      margin-left: 171px;
+    }
+    
+    .call-btn:hover {
+      background: #ff7722;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(245, 130, 32, 0.4);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .mobile-menu-btn span {
+      width: 28px;
+      height: 3px;
+      background: #fff;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu-btn.active span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .mobile-menu-btn.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .mobile-menu-btn.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(8px, -8px);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      margin: 0;
+      background: url('assets/image 1.webp') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      animation: heroFade 1s ease-out;
+    }
+
+    @keyframes heroFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.337);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin-left: 60px;
+      animation: slideInLeft 1s ease-out;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        transform: translateX(-100px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .hero-content h1 {
+      font-size: 42px;
+      line-height: 1.3;
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: #f0f0f0;
+    }
+
+    .hero-content h1 span {
+      color: #f58220;
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #ddd;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: #111;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: larger;
+    }
+
+    .btn-primary:hover {
+      background: #f58220;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .play-btn {
+      position: absolute;
+      right: 200px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      z-index: 3;
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite;
+      margin-right: 168px;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(245, 130, 32, 0.7);
+      }
+      50% {
+        box-shadow: 0 0 0 20px rgba(245, 130, 32, 0);
+      }
+    }
+
+    .play-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .play-btn::after {
+      content: '';
+      border-style: solid;
+      border-width: 15px 0 15px 25px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 5px;
+    }
+
+    /* Sub Section */
+    .sub-section {
+      background: #d95d0f;
+      color: #fff;
+      padding: 50px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sub-section div {
+      max-width: 500px;
+    }
+
+    .sub-section h2 {
+      font-size: 25px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .sub-section h3 {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .sub-section h3 span {
+      color: #000000;
+    }
+
+    .sub-section button {
+      background: #fff;
+      color: #111;
+      font-weight: 600;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      font-size: larger;
+    }
+
+    .sub-section button:hover {
+      transform: translateY(-2px);
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    /* Info Section */
+    .info-section {
+      padding: 100px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .info-box {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .info-box.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .info-box h2 {
+      font-size: 35px;
+      font-weight: 800;
+    }
+
+    .info-box p {
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .highlight {
+      color: #f58220;
+      font-weight: 700;
+    }
+
+    .info-box small {
+      color: #f58220;
+      font-weight: 600;
+      font-size: larger;
+    }
+
+    .info-img {
+      overflow: hidden;
+      border-radius: 16px;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.8s ease;
+    }
+
+    .info-img.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .info-img img {
+      width: 79%;
+      border-radius: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .info-img:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Dumpster Rental Section */
+    .dumpster-rental {
+      background: linear-gradient(#d85600, #c94f00);
+      color: white;
+      padding: 60px 0;
+      text-align: center;
+    }
+
+    .dumpster-rental .section-header h5 {
+      font-size: 20px;
+      letter-spacing: 1px;
+      color: #fff8ee;
+      margin-bottom: 10px;
+    }
+
+    .dumpster-rental .section-header h2 {
+      font-size: 40px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 50px;
+    }
+
+    .dumpster-rental .section-header span {
+      color: #ffd6a0;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      padding: 0 50px;
+      margin-bottom: 40px;
+    }
+
+    .projects-grid-booking {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      padding: 0 50px;
+      margin-bottom: 40px;
+    }
+
+    .project-card {
+      background: #f5f5f5;
+      color: #111;
+      border-radius: 6px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .project-card:nth-child(1) { animation-delay: 0.1s; }
+    .project-card:nth-child(2) { animation-delay: 0.2s; }
+    .project-card:nth-child(3) { animation-delay: 0.3s; }
+    .project-card:nth-child(4) { animation-delay: 0.4s; }
+    .project-card:nth-child(5) { animation-delay: 0.5s; }
+    .project-card:nth-child(6) { animation-delay: 0.6s; }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(-10px);
+      }
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .project-card:hover {
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      transform: translateY(-5px);
+    }
+
+    .project-info {
+      padding: 15px;
+    }
+
+    .project-info h4 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .project-info p {
+      font-size: 17px;
+      color: #333;
+    }
+
+    .btn-orange {
+      background: #f46b1b;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-block;
+      font-size: larger;
+    }
+
+    .btn-orange:hover {
+      background: #ff7b2b;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(244, 107, 27, 0.3);
+    }
+
+    /* Help Section */
+    .help-section {
+      background: #fff;
+      padding: 80px 60px;
+      color: #111;
+    }
+
+    .help-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .help-text {
+      flex: 1 1 60%;
+    }
+
+    .help-text h5 {
+      font-size: 22px;
+      color: #c74d00;
+      margin-bottom: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .help-text h2 {
+      font-size: 46px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .help-text h2 span {
+      color: #c74d00;
+    }
+
+    .help-text p {
+      color: #333;
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .help-stats {
+      flex: 1 1 30%;
+      background: #c74d00;
+      color: white;
+      border-radius: 20px 20px;
+      padding: 40px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 40px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .help-stats .stat h3 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .help-stats .stat p {
+      font-size: 15px;
+    }
+
+    .counter {
+      display: inline-block;
+    }
+
+    /* Process Section */
+    .process-section {
+      background-color: #f5f5f5;
+      padding: 80px 20px;
+    }
+
+    .process-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .process-image {
+      position: relative;
+    }
+
+    .process-image img {
+      width: 85%;
+      height: auto;
+      border-radius: 40px;
+      object-fit: cover;
+      max-height: 750px;
+    }
+
+    .process-content {
+      padding: 20px;
+    }
+
+    .process-header {
+      margin-bottom: 50px;
+    }
+
+    .process-label {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+      color: #000;
+    }
+
+    .process-title {
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #000;
+      margin: 0;
+    }
+
+    .process-title-highlight {
+      color: #ff6600;
+    }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 30px;
+      position: relative;
+    }
+
+    .process-step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 29px;
+      top: 60px;
+      width: 2px;
+      height: calc(100% + 40px);
+      background-color: #ff6600;
+    }
+
+    .step-number {
+      width: 60px;
+      height: 60px;
+      border: 3px solid #ff6600;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #ff6600;
+      background-color: #f5f5f5;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s ease;
+    }
+
+    .process-step:hover .step-number {
+      background-color: #ff6600;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .step-content {
+      padding-top: 5px;
+    }
+
+    .step-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0 0 15px 0;
+      color: #000;
+    }
+
+    .step-description {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #333;
+      margin: 0;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: linear-gradient(135deg, #ff6600 0%, #ff8833 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 50%;
+      background-image: url('assets/93aa918819d7393447aa643ba09ab237ac45bcd3.webp');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .contact-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      padding: 80px 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-label {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+
+    .contact-title {
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0 0 30px 0;
+      color: #ffffff;
+    }
+
+    .contact-description {
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 50px;
+      color: white;
+    }
+
+    .office-info {
+      margin-top: 40px;
+    }
+
+    .office-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .office-details {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .office-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 22px;
+      color: white;
+    }
+
+    .office-icon {
+      width: 20px;
+      height: 20px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .contact-form-wrapper {
+      background: white;
+      border-radius: 30px;
+      padding: 40px;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-input {
+      padding: 18px 24px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: #ff6600;
+      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
+    }
+
+    .file-upload-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .file-upload-btn {
+      background: #ff6600;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .file-upload-btn:hover {
+      background: #ff7722;
+      transform: translateY(-2px);
+    }
+
+    .upload-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .form-textarea {
+      padding: 18px 24px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 120px;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .form-textarea:focus {
+      border-color: #ff6600;
+      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
+    }
+
+    .submit-btn {
+      background: #ff6600;
+      color: white;
+      padding: 18px 40px;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background: #ff7722;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 102, 0, 0.3);
+    }
+
+    /* Service Area */
+    .service-area-section {
+      background: white;
+      padding: 0;
+      position: relative;
+    }
+
+    .service-area-title {
+      position: absolute;
+      top: 40px;
+      left: 40px;
+      background: white;
+      padding: 15px 30px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .map-container {
+      width: 100%;
+      height: 450px;
+      position: relative;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Footer */
+    .footer-section {
+      background: linear-gradient(135deg, #ff6600 0%, #ff8833 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url('assets/228d584111887ae5728baee2eac2c2ca55f84348.webp');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .footer-top-banner {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 15px 40px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-banner-text {
+      font-size: 18px;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .footer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 60px 40px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 60px;
+      position: relative;
+      z-index: 1;
+      align-items: start;
+    }
+
+    .footer-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .logo-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mosso img {
+      height: auto;
+      width: 116px;
+      margin-top: -47px;
+    }
+
+    .footer-tagline {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #ffffff;
+      font-weight: 500;
+      margin: 0px 0;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      width: 50px;
+      height: 50px;
+      background: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      color: #ff6600;
+    }
+
+    .social-link:hover {
+      transform: translateY(-5px) rotate(5deg);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 16px;
+      color: white;
+    }
+
+    .contact-icon {
+      width: 24px;
+      height: 24px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .footer-divider {
+      width: 250px;
+      height: 3px;
+      background: white;
+      margin: 20px 0;
+    }
+
+    .footer-cta-title {
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #ffffff;
+      margin: 0 0 10px 0;
+    }
+
+    .footer-cta-subtitle {
+      font-size: 16px;
+      color: white;
+      margin: 0 0 20px 0;
+    }
+
+    .footer-newsletter {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 18px 24px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .newsletter-btn {
+      background: transparent;
+      color: white;
+      padding: 18px 35px;
+      border: 3px solid white;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .newsletter-btn:hover {
+      background: white;
+      color: #ff6600;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 25px 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 40px;
+      justify-content: flex-start;
+    }
+
+    .footer-nav-link {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .footer-nav-link.active,
+    .footer-nav-link:hover {
+      color: #ffe5cc;
+    }
+
+    /* ============================================
+       MOBILE & TABLET RESPONSIVE STYLES
+       ============================================ */
+
+    /* TABLET (768px - 1024px) */
+    @media (max-width: 1024px) {
+      header {
+        padding: 15px 40px;
+      }
+      
+      nav ul {
+        gap: 25px;
+      }
+      
+      .projects-grid,
+      .projects-grid-booking {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding: 0 40px;
+      }
+      
+      .process-container {
+        gap: 60px;
+      }
+      
+      .contact-container {
+        gap: 40px;
+      }
+    }
+
+    /* MOBILE (max-width: 768px) */
+    @media (max-width: 768px) {
+      /* Header Mobile */
+      header {
+        padding: 15px 20px;
+        height: 70px;
+      }
+      
+      header.scrolled {
+        padding: 10px 20px;
+      }
+      
+      .logo img {
+        height: 100px;
+        margin-bottom: -50px;
+      }
+      
+      header.scrolled .logo img {
+        height: 40px;
+        margin-bottom: 0;
+      }
+      
+      /* Mobile Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        background: linear-gradient(135deg, #000000e6, #000000f2);
+        backdrop-filter: blur(10px);
+        transition: right 0.3s ease;
+        padding-top: 100px;
+        z-index: 999;
+      }
+      
+      nav.active {
+        right: 0;
+      }
+      
+      nav ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 20px;
+        height: 100%;
+      }
+      
+      nav ul li {
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      nav ul li:last-child {
+        border-bottom: none;
+      }
+      
+      nav ul li a {
+        display: block;
+        padding: 20px 10px;
+        font-size: 18px;
+      }
+      
+     .call-btn .call-number {
+  display: none;
+}
+
+       @media (min-width: 768px) {
+  .call-btn .call-number {
+    display: inline;
+  }
+
+  .call-btn i {
+    margin-right: 8px;
+  }
+}
+
+      
+      /* Mobile Menu Button */
+      .mobile-menu-btn {
+        display: flex;
+        z-index: 1002;
+      }
+      
+      /* Hero */
+      .hero {
+        height: 70vh;
+        min-height: 500px;
+      }
+      
+      .hero-content {
+        margin-left: 20px;
+        margin-right: 20px;
+        padding: 0 10px;
+      }
+      
+      .hero-content h1 {
+        font-size: 28px;
+        line-height: 1.2;
+      }
+      
+      .hero-content p {
+        font-size: 16px;
+        margin-bottom: 20px;
+      }
+      
+      .btn-primary {
+        font-size: 16px;
+        padding: 12px 20px;
+      }
+      
+      .play-btn {
+        right: 20px;
+        bottom: 40px;
+        width: 60px;
+        height: 60px;
+                margin-right: 17px;
+
+      }
+      
+      .play-btn::after {
+        border-width: 12px 0 12px 20px;
+      }
+      
+      /* Sub Section */
+      .sub-section {
+        flex-direction: column;
+        padding: 30px 20px;
+        gap: 20px;
+        text-align: center;
+      }
+      
+      .sub-section h2 {
+        font-size: 18px;
+      }
+      
+      .sub-section h3 {
+        font-size: 22px;
+      }
+      
+      .sub-section button {
+        font-size: 16px;
+      }
+      
+      /* Info Section */
+      .info-section {
+        grid-template-columns: 1fr;
+        padding: 50px 20px;
+        gap: 40px;
+      }
+      
+      .info-box h2 {
+        font-size: 28px;
+      }
+      
+      .info-box p {
+        font-size: 15px;
+      }
+      
+      .info-img img {
+        width: 100%;
+        border-radius: 12px;
+      }
+      
+      /* Dumpster Rental */
+      .dumpster-rental {
+        padding: 40px 0;
+      }
+      
+      .dumpster-rental .section-header h5 {
+        font-size: 16px;
+      }
+      
+      .dumpster-rental .section-header h2 {
+        font-size: 28px;
+        margin-bottom: 30px;
+        padding: 0 20px;
+      }
+      
+      /* Projects Grid */
+      .projects-grid,
+      .projects-grid-booking {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 20px;
+      }
+      
+      .project-card img {
+        height: 200px;
+      }
+      
+      .project-info h4 {
+        font-size: 20px;
+      }
+      
+      .project-info p {
+        font-size: 15px;
+      }
+      
+      .btn-orange {
+        font-size: 16px;
+      }
+      
+      /* Help Section */
+      .help-section {
+        padding: 50px 20px;
+      }
+      
+      .help-container {
+        flex-direction: column;
+        gap: 30px;
+      }
+      
+      .help-text {
+        flex: 1 1 100%;
+      }
+      
+      .help-text h5 {
+        font-size: 18px;
+      }
+      
+      .help-text h2 {
+        font-size: 32px;
+        margin-bottom: 15px;
+      }
+      
+      .help-text p {
+        font-size: 14px;
+      }
+      
+      .help-stats {
+        flex: 1 1 100%;
+        padding: 16px 107px;
+        gap: 30px;
+      }
+      
+      .help-stats .stat h3 {
+        font-size: 24px;
+      }
+      
+      .help-stats .stat p {
+        font-size: 14px;
+      }
+      
+      /* Process Section */
+      .process-section {
+        padding: 50px 20px;
+      }
+      
+      .process-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      
+      .process-image img {
+        width: 100%;
+        border-radius: 20px;
+        max-height: 400px;
+      }
+      
+      .process-content {
+        padding: 0;
+      }
+      
+      .process-label {
+        font-size: 16px;
+      }
+      
+      .process-title {
+        font-size: 32px;
+      }
+      
+      .process-header {
+        margin-bottom: 30px;
+      }
+      
+      .process-steps {
+        gap: 30px;
+      }
+      
+      .process-step {
+        gap: 20px;
+      }
+      
+      .step-number {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+      }
+      
+      .process-step:not(:last-child)::before {
+        left: 24px;
+        top: 50px;
+        height: calc(100% + 30px);
+      }
+      
+      .step-title {
+        font-size: 22px;
+      }
+      
+      .step-description {
+        font-size: 15px;
+      }
+      
+      /* Contact Section */
+      .contact-container {
+        grid-template-columns: 1fr;
+        padding: 40px 20px;
+        gap: 30px;
+      }
+      
+      .contact-label {
+        font-size: 14px;
+                text-align: center;
+
+      }
+      
+      .contact-title {
+        font-size: 36px;
+      }
+      
+      .contact-description {
+        font-size: 15px;
+        margin-bottom: 30px;
+      }
+      
+      .office-title {
+        font-size: 16px;
+      }
+      
+      .office-item {
+        font-size: 16px;
+      }
+      
+      .contact-form-wrapper {
+        padding: 30px 20px;
+        border-radius: 20px;
+      }
+      
+      .form-input,
+      .form-textarea {
+        padding: 14px 18px;
+        font-size: 15px;
+      }
+      
+      .file-upload-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      
+      .file-upload-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .submit-btn {
+        width: 100%;
+        font-size: 16px;
+      }
+      
+      /* Service Area */
+      .service-area-title {
+        font-size: 14px;
+        padding: 10px 20px;
+        top: 20px;
+        left: 20px;
+      }
+      
+      .map-container {
+        height: 350px;
+      }
+      
+      /* Footer */
+      .footer-top-banner {
+        padding: 12px 20px;
+      }
+      
+      .footer-banner-text {
+        font-size: 15px;
+      }
+      
+      .footer-container {
+        grid-template-columns: 1fr;
+        padding: 40px 20px;
+        gap: 40px;
+      }
+      
+      .logo-mosso img {
+        width: 90px;
+        margin-top: -30px;
+      }
+      
+      .footer-tagline {
+        font-size: 14px;
+      }
+      
+      .footer-social {
+        justify-content: center;
+      }
+      
+      .social-link {
+        width: 45px;
+        height: 45px;
+      }
+      
+      .footer-contact {
+        gap: 15px;
+      }
+      
+      .contact-item {
+        font-size: 14px;
+      }
+      
+      .footer-divider {
+        width: 100%;
+      }
+      
+      .footer-cta-title {
+        font-size: 28px;
+      }
+      
+      .footer-cta-subtitle {
+        font-size: 14px;
+      }
+      
+      .footer-newsletter {
+        flex-direction: column;
+      }
+      
+      .newsletter-input,
+      .newsletter-btn {
+        width: 100%;
+      }
+      
+      .footer-bottom {
+        padding: 20px;
+      }
+      
+      .footer-nav {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+      
+      .footer-nav-link {
+        font-size: 14px;
+        display: block;
+        padding: 10px 0;
+      }
+    }
+
+    /* SMALL MOBILE (max-width: 480px) */
+    @media (max-width: 480px) {
+      .logo img {
+        height: 80px;
+        margin-bottom: -40px;
+      }
+      
+      header.scrolled .logo img {
+        height: 40px;
+      }
+      
+      nav {
+        width: 85%;
+        max-width: none;
+      }
+      
+      .hero {
+        height: 60vh;
+        min-height: 450px;
+      }
+      
+      .hero-content h1 {
+        font-size: 24px;
+        margin-top: 58px;
+
+      }
+      
+      .hero-content p {
+        font-size: 14px;
+      }
+      
+      .sub-section h3 {
+        font-size: 20px;
+      }
+      
+      .info-box h2 {
+        font-size: 24px;
+      }
+      
+      .dumpster-rental .section-header h2 {
+        font-size: 24px;
+      }
+      
+      .help-text h2 {
+        font-size: 28px;
+      }
+      
+      .process-title {
+        font-size: 28px;
+      }
+      
+      .contact-title {
+        font-size: 32px;
+                text-align: center;
+
+      }
+      
+      .footer-cta-title {
+        font-size: 24px;
+      }
+      
+      .project-card img {
+        height: 180px;
+      }
+    }
+   /* Enhanced Testimonial Section Styles */
+.testimonial-section {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  padding: 120px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(245, 130, 32, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 20s infinite ease-in-out;
+}
+
+.testimonial-section::after {
+  content: '';
+  position: absolute;
+  bottom: -50%;
+  left: -20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 102, 0, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 25s infinite ease-in-out reverse;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(50px, 50px) scale(1.1); }
+}
+
+.testimonial-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-header {
+  text-align: center;
+  margin-bottom: 80px;
+  animation: fadeInDown 0.8s ease;
+}
+
+.testimonial-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f58220;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  display: inline-block;
+  padding: 8px 24px;
+  background: rgba(245, 130, 32, 0.1);
+  border-radius: 50px;
+  border: 2px solid rgba(245, 130, 32, 0.3);
+}
+
+.testimonial-title {
+  font-size: 56px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.testimonial-title span {
+  background: linear-gradient(135deg, #f58220 0%, #ff6600 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.testimonial-subtitle {
+  font-size: 18px;
+  color: #b0b0b0;
+  margin: 0;
+  font-weight: 300;
+}
+
+.testimonials-wrapper {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto 60px;
+  min-height: 500px;
+  perspective: 1000px;
+}
+
+.testimonial-slider {
+  position: relative;
+  height: 100%;
+}
+
+.testimonial-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+  backdrop-filter: blur(20px);
+  border-radius: 30px;
+  padding: 60px 50px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  position: absolute;
+  width: 100%;
+  opacity: 0;
+  transform: translateX(100px) rotateY(15deg) scale(0.9);
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+  border: 1px solid rgba(245, 130, 32, 0.2);
+}
+
+.testimonial-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #f58220, #ff6600, #f58220);
+  border-radius: 30px 30px 0 0;
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.testimonial-card.active {
+  opacity: 1;
+  transform: translateX(0) rotateY(0) scale(1);
+  z-index: 2;
+}
+
+.testimonial-card.prev {
+  transform: translateX(-100px) rotateY(-15deg) scale(0.9);
+}
+
+.quote-icon {
+  font-size: 48px;
+  color: #f58220;
+  margin-bottom: 25px;
+  opacity: 0.4;
+  line-height: 1;
+}
+
+.rating {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 30px;
+  align-items: center;
+}
+
+.rating i {
+  color: #ffd700;
+  font-size: 20px;
+  filter: drop-shadow(0 2px 4px rgba(255, 215, 0, 0.3));
+  animation: starPulse 2s infinite;
+}
+
+.rating i:nth-child(1) { animation-delay: 0s; }
+.rating i:nth-child(2) { animation-delay: 0.1s; }
+.rating i:nth-child(3) { animation-delay: 0.2s; }
+.rating i:nth-child(4) { animation-delay: 0.3s; }
+.rating i:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes starPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.testimonial-text {
+  font-size: 19px;
+  line-height: 2;
+  color: #e0e0e0;
+  margin-bottom: 40px;
+  font-style: italic;
+  font-weight: 300;
+  position: relative;
+  padding-left: 20px;
+  border-left: 3px solid rgba(245, 130, 32, 0.3);
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.author-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f58220, #ff6600);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 8px 25px rgba(245, 130, 32, 0.4);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.author-avatar::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: rotate(45deg);
+  animation: avatarShine 3s infinite;
+}
+
+@keyframes avatarShine {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.author-info h4 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 5px;
+  letter-spacing: 0.5px;
+}
+
+.author-info p {
+  font-size: 15px;
+  color: #f58220;
+  margin: 0;
+  font-weight: 500;
+}
+
+.testimonial-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 50px;
+  position: relative;
+  z-index: 3;
+}
+
+.nav-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid transparent;
+  position: relative;
+}
+
+.nav-dot::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.nav-dot:hover::before {
+  background: rgba(245, 130, 32, 0.1);
+}
+
+.nav-dot.active {
+  background: linear-gradient(135deg, #f58220, #ff6600);
+  width: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(245, 130, 32, 0.5);
+}
+
+.testimonial-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(245, 130, 32, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
+  color: #f58220;
+  font-size: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.prev-arrow {
+  left: -80px;
+}
+
+.next-arrow {
+  right: -80px;
+}
+
+.testimonial-arrow:hover {
+  background: linear-gradient(135deg, #f58220, #ff6600);
+  color: white;
+  transform: translateY(-50%) scale(1.15);
+  box-shadow: 0 15px 40px rgba(245, 130, 32, 0.5);
+  border-color: transparent;
+}
+
+.testimonial-arrow:active {
+  transform: translateY(-50%) scale(1.05);
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet Responsive */
+@media (max-width: 1024px) {
+  .testimonial-arrow {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+  
+  .prev-arrow {
+    left: -60px;
+  }
+  
+  .next-arrow {
+    right: -60px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .testimonial-section {
+    padding: 80px 20px;
+  }
+
+  .testimonial-title {
+    font-size: 36px;
+  }
+
+  .testimonial-subtitle {
+    font-size: 16px;
+  }
+  
+  .testimonial-header {
+    margin-bottom: 50px;
+  }
+
+  .testimonials-wrapper {
+    min-height: 550px;
+    padding: 0 10px;
+  }
+
+  .testimonial-card {
+    padding: 40px 25px;
+    border-radius: 20px;
+  }
+
+  .testimonial-text {
+    font-size: 16px;
+    line-height: 1.8;
+    padding-left: 15px;
+  }
+
+  .quote-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+
+  .rating {
+    margin-bottom: 25px;
+  }
+
+  .rating i {
+    font-size: 18px;
+  }
+
+  .author-avatar {
+    width: 55px;
+    height: 55px;
+    font-size: 20px;
+  }
+
+  .author-info h4 {
+    font-size: 18px;
+  }
+
+  .author-info p {
+    font-size: 13px;
+  }
+
+  .testimonial-arrow {
+    width: 45px;
+    height: 45px;
+    font-size: 16px;
+    display: none;
+  }
+  
+  .testimonial-nav {
+    margin-top: 40px;
+    gap: 10px;
+  }
+  
+  .nav-dot {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .nav-dot.active {
+    width: 30px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .testimonial-section {
+    padding: 60px 15px;
+  }
+
+  .testimonial-title {
+    font-size: 28px;
+  }
+
+  .testimonial-label {
+    font-size: 12px;
+    padding: 6px 18px;
+    letter-spacing: 2px;
+  }
+
+  .testimonials-wrapper {
+    min-height: 600px;
+  }
+
+  .testimonial-card {
+    padding: 30px 20px;
+  }
+
+  .testimonial-text {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .author-avatar {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+
+  .author-info h4 {
+    font-size: 16px;
+  }
+}
+    
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="assets/logo.webp" alt="Mosso logo">
+    </div>
+    <nav id="navMenu">
+      <ul>
+        <li><a href="#" class="active">HOME</a></li>
+        <li><a href="demolition.html">DEMOLITION</a></li>
+        <li><a href="dumpster-rental.html">DUMPSTER RENTAL</a></li>
+        <li><a href="booking.html">BOOKING</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+      </ul>
+    </nav>
+    <a href="tel:6508805416" class="call-btn">
+  <i class="fa-solid fa-phone"></i>
+  <span class="call-number">(650)880-5416</span>
+</a>
+
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Demolition + Deconstruction,<br>Dumpster Rental & Hauling Services<br>for <span>the SF Bay Area</span></h1>
+      <p>Pool Demolition, Interior & Exterior Demolition Services, Fast Turnaround, Fully Licensed & Insured</p>
+      <a class="btn-primary"href="contact.html">Book now</a>
+    </div>
+    <a href="https://youtu.be/D9bevw0nQvo?si=GuRR6RvayRiu9lxZ" target="_blank" class="play-btn"></a>
+  </section>
+
+  <section class="sub-section">
+    <div>
+      <h2>DEMOLITION</h2>
+      <h3><span>Take a look at our projects that</span> we are proud of</h3>
+    </div>
+    <div>
+      <h3>Transportation Infrastructure Demolition Services</h3>
+      <p>Demolition Services</p>
+    </div>
+    <button><a href="https://www.instagram.com/mossodemolition/">Visit now</a></button>
+  </section>
+
+  <section class="info-section">
+    <div class="info-box">
+      <h2>MOSSO DEMOLITION</h2><hr>
+      <p><span class="highlight">Services</span> SF Bay Area is your full demolition services, dumpster rental, junk removal and hauling company in the SF Bay Area, up to Sausalito Marin County, locally owned and operated, fully licensed & bonded under Lic# 1111834, offering cost-effective residential & commercial demolition services, Dumpster Rental & Junk Hauling services for the San Francisco Bay Area, always a fair & honest estimate. <b>Check our PROMO Pool Demolition Services in the Bay Area</b>, demolition services for Millbrae, Burlingame, Hillsborough, San Bruno, Belmont, Menlo Park and nearby Cities.</p>
+      <small>Request a Free Site Visit<br>Call us: <span class="highlight">(650)880-5416</span></small>
+    </div>
+    <div class="info-img"><img src="assets/Rectangle 11.webp" alt="excavator"></div>
+
+    <div class="info-img"><img src="assets/Rectangle 13.webp" alt="cost"></div>
+    <div class="info-box">
+      <h2>OUR COST-EFFECTIVE</h2><hr>
+      <p><span class="highlight">Demolition</span> services range from pool demolitions, interior, exterior demolition, deconstruction, bathroom, kitchen & floor demolition services, gut demolition, to backyard sheds & hot tubs demolition & removal, interior gut demolition, <b>full & partial building partial demolition services for the SF Bay Area</b>, including Marin, Alameda, Contra Costa and San Mateo county in the South Bay Area. We are flexible and will work around your demolition budget to find the best solution for your project!</p>
+      <small>Request a Free Site Visit<br>Call us: <span class="highlight">(650)880-5416</span></small>
+    </div>
+  </section>
+
+  <section class="dumpster-rental">
+    <div class="section-header">
+      <h5>DUMPSTER RENTAL</h5>
+      <h2>We are Demolition Experts, take a look at our <span>Best projects.</span></h2>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <img src="assets/Rectangle 14.webp" alt="Commercial Dumpster Box">
+        <div class="project-info">
+          <h4>COMMERCIAL DUMPSTER BOX</h4>
+          <p>Reliable commercial dumpster solutions – built for heavy loads and clean results</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/Rectangle 15.webp" alt="Heavy Earthmoving Work">
+        <div class="project-info">
+          <h4>HEAVY EARTHMOVING WORK</h4>
+          <p>Powering through rock and rubble – precision excavation by MOSSO</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/Rectangle 16.webp" alt="Heavy Duty Loader">
+        <div class="project-info">
+          <h4>HEAVY-DUTY LOADER</h4>
+          <p>Heavy-duty performance for every demolition mission</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/Rectangle 17.webp" alt="Dumpster Rental">
+        <div class="project-info">
+          <h4>DUMPSTER RENTAL</h4>
+          <p>Fast, affordable, and hassle-free dumpster rentals for every project</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/Rectangle 18.webp" alt="Residential Dumpster Box">
+        <div class="project-info">
+          <h4>RESIDENTIAL DUMPSTER BOX</h4>
+          <p>Perfect dumpster solutions for clean, clutter-free residential projects</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/Rectangle 19.webp" alt="Construction Dumpster Box">
+        <div class="project-info">
+          <h4>CONSTRUCTION DUMPSTER BOX</h4>
+          <p>Tough and dependable dumpster boxes built for every construction site</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="view-all">
+      <a href="#" class="btn-orange">View all Projects</a>
+    </div> -->
+  </section>
+
+  <section class="help-section">
+    <div class="help-container">
+      <div class="help-text">
+        <h5>DUMPSTER RENTAL</h5>
+        <h2>How can we help you <br><span>Demolition Project?</span></h2>
+        <p>At MOSSO, we understand that every demolition project is unique – from small residential strip-outs to large industrial clearances. Our expert team works closely with clients across Stoke-on-Trent, Newcastle-under-Lyme, and the wider Staffordshire area to deliver safe, efficient, and cost-effective demolition solutions tailored to your project needs.</p>
+        <p>MOSSO provides professional demolition services designed to meet your exact requirements. Whether it's a house strip-out or a major industrial site clearance, we ensure every project across Stoke-on-Trent, Newcastle-under-Lyme, and Staffordshire is completed safely, on time, and within budget.</p>
+      </div>
+
+      <div class="help-stats">
+        <div class="stat">
+          <h3 class="counter" data-target="2000">0</h3>
+          <p>Implemented projects</p>
+        </div>
+        <div class="stat">
+          <h3 class="counter" data-target="3500">0</h3>
+          <p>Conferences attended</p>
+        </div>
+        <div class="stat">
+          <h3 class="counter" data-target="4000">0</h3>
+          <p>Satisfied customers</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dumpster-rental">
+    <div class="section-header">
+      <h5>BOOKING</h5>
+      <h2>Our Demolition Services.</h2>
+    </div>
+
+    <div class="projects-grid-booking">
+      <div class="project-card">
+        <img src="assets/Rectangle 30.webp" alt="Construction Site">
+        <div class="project-info">
+          <h4>Construction Site</h4>
+          <p>Shaping the future with strong foundations and precision construction.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/Rectangle 32.webp" alt="Hot Tubs">
+        <div class="project-info">
+          <h4>Hot Tubs</h4>
+          <p>Relax, unwind, and soak in comfort with our premium hot tubs.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/Rectangle 34.webp" alt="SF Bay Area">
+        <div class="project-info">
+          <h4>The San Francisco Bay Area</h4>
+          <p>Delivering trusted services across the vibrant San Francisco Bay Area.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/Rectangle 31.webp" alt="Hauling Services">
+        <div class="project-info">
+          <h4>Hauling Services</h4>
+          <p>Reliable hauling services that move your materials safely and on time.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/Rectangle 33.webp" alt="Demolition Services">
+        <div class="project-info">
+          <h4>Demolition Services</h4>
+          <p>Safe, efficient, and precise demolition services for every scale.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/Rectangle 35.webp" alt="Cleanup Services">
+        <div class="project-info">
+          <h4>Cleanup Services</h4>
+          <p>Fast, reliable, and thorough cleanup services for every site.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/Rectangle 42.webp" alt="Soft Strip Out">
+        <div class="project-info">
+          <h4>Soft Strip Out</h4>
+          <p>Expert soft strip-out services for safe, clean, and efficient interior preparation.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/Rectangle 43.webp" alt="Dumpster Rentals">
+        <div class="project-info">
+          <h4>Dumpster Rentals</h4>
+          <p>Affordable dumpster rentals for residential and commercial projects.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/Rectangle 44.webp" alt="Decks">
+        <div class="project-info">
+          <h4>Decks</h4>
+          <p>Durable and stylish decks built to elevate your outdoor living space.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="view-all">
+      <a href="#" class="btn-orange">View all Projects</a>
+    </div> -->
+  </section>
+
+  <section class="process-section">
+    <div class="process-container">
+      <div class="process-image">
+        <img src="assets/Rectangle 50.webp" alt="Orange excavator working in quarry">
+      </div>
+      <div class="process-content">
+        <div class="process-header">
+          <p class="process-label">OUR PROCESS</p>
+          <h2 class="process-title">
+            We want to tell you<br>
+            <span class="process-title-highlight">about our work process</span>
+          </h2>
+        </div>
+        
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3 class="step-title">Site Assessment & Planning</h3>
+              <p class="step-description">Every project starts with a detailed site survey and risk assessment. We identify structures, hazards, and environmental considerations to plan a safe, compliant approach.</p>
+            </div>
+          </div>
+          
+          <div class="process-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3 class="step-title">Execution & Safety Management</h3>
+              <p class="step-description">With proper permits and safety measures in place, we begin the demolition process using specialized equipment and techniques tailored to each project's requirements.</p>
+            </div>
+          </div>
+          
+          <div class="process-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3 class="step-title">Cleanup & Site Restoration</h3>
+              <p class="step-description">After demolition, we handle all debris removal, recycling, and site cleanup, leaving you with a clean, ready-to-build location that meets all regulatory standards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- Testimonial Section - FIXED VERSION -->
+<section class="testimonial-section">
+  <div class="testimonial-container">
+    <div class="testimonial-header">
+      <h5 class="testimonial-label">CLIENT TESTIMONIALS</h5>
+      <h2 class="testimonial-title">What Our <span>Clients Say</span></h2>
+      <p class="testimonial-subtitle">Trusted by hundreds of satisfied customers across the SF Bay Area</p>
+    </div>
+    
+    <div class="testimonials-wrapper">
+      <div class="testimonial-slider" id="testimonialSlider">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card active">
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+Anderson and team was great to work with! We had some demo and clean up work to get done and after calling around Anderson showed up. Very professional and easy to work with. They showed up as schedule and performed the project without any problems or surprises. Would definitely recommend and use Mosso demo and hauling again in the near future!
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">LFC</div>
+            <div class="author-info">
+              <h4>Luiz Fernando Cardoso</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+Great Job on Our Deck Demolition! We hired Mosso Dumpster Rental and Demolition to remove an old, rotting deck from our backyard, and they did an outstanding job. The crew showed up on time, worked efficiently, and had the entire deck torn down and cleaned up in just one day. They were careful not to damage the surrounding landscaping and hauled away all the debris. Super professional and easy to work with — I'd definitely use them again for future projects!
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MS</div>
+            <div class="author-info">
+              <h4>Maggie Soto</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+Smooth and Clean Kitchen Demolition! We used Mosso Dumpster Rental and Demolition for our kitchen demolition, and they made the whole process surprisingly easy. The team arrived on time, carefully removed all the cabinets, appliances, and countertops without damaging surrounding walls or floors. They were respectful of our home, kept dust to a minimum, and cleaned up thoroughly at the end of each day. Communication was great throughout the job, and everything stayed on schedule. Highly recommend if you're looking for a professional and stress-free demo crew!
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SP</div>
+            <div class="author-info">
+              <h4>Solara Perez</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 4 -->
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+Excellent Dumpster Service!!!! We had a great experience with this dumpster service! The team was professional, responsive, and punctual from start to finish. The delivery was on time, and pick up was quick and hassle-free once we were done. The dumpster was clean, well maintained, and placed exactly where we needed it. Their pricing was fair and transparent-no hidden fees-And the customer service team was friendly and easy to reach whenever we had questions. I highly recommend them for anyone looking for reliable and efficient dumpster or debris removal services.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MB</div>
+            <div class="author-info">
+              <h4>Mimi Basumli</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 5 -->
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+I called for a quote on a future pool removal demolition project and Anderson was very helpful. I'm confident they will take care of the job quickly, professionally and at a great rate too. We'll talk soon!
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">ND</div>
+            <div class="author-info">
+              <h4>Nicholas Drisdell (Nick)</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 6 -->
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+Wonderful experience, great price, very responsive. Was able to communicate over WhatsApp instead of voice calls which is a big help as I'm deaf. If you have a pile of concrete or construction debris to get rid of, these are the guys to go to. Highly recommended.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">RH</div>
+            <div class="author-info">
+              <h4>Robert Hogg</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 7 -->
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+I've used Mosso Dumpster Rental & Demolition twice now, and know without a doubt, I will use them many more times going forward. Renting a debris box is easy and quick... and the delivery guy have been kind and respectful. The pickup is just as simple. The customer service is AMAZING thanks to Anderson! I can't recommend them highly enough!
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">PS</div>
+            <div class="author-info">
+              <h4>Pollyana Sousa</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 8 -->
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+Anderson and the Mosso team were quick, clean and efficient! They removed the old deck and cleared the area super fast. Thanks Mosso team!
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">KM</div>
+            <div class="author-info">
+              <h4>Karim Menoufy</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 9 -->
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+Mosso Dumpsters are great! It's a quality service that is customer friendly. The company is organized, trustworthy and works just as advertised. The dumpsters arrive on time and they're in good shape.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">DG</div>
+            <div class="author-info">
+              <h4>Debra Gordon</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 10 -->
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+Mosso Demolition has completely done my interior demolition project in Sausalito, we wanted a professional and reliable demolition company to perform a gut demolition on our old place in Sausalito and get it ready to the market, hopefully in 2024. All work was done accordingly and finished as scheduled. We will definitively hire this company for any future demo projects!
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">BH</div>
+            <div class="author-info">
+              <h4>Bibbo HairSalon</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 11 -->
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+Mosso Demolition did a wonderful job! We were completely satisfied. Anderson and his crew worked efficiently and professionally. Handle any concerns we had and gave knowledgeable advice. We plan on using them for future jobs. We highly recommend them.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">JT</div>
+            <div class="author-info">
+              <h4>Joycelyn Thomas</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button class="testimonial-arrow prev-arrow" id="prevTestimonial">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="testimonial-arrow next-arrow" id="nextTestimonial">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- Navigation Dots - NOW WITH 11 DOTS -->
+    <div class="testimonial-nav">
+      <span class="nav-dot active" data-slide="0"></span>
+      <span class="nav-dot" data-slide="1"></span>
+      <span class="nav-dot" data-slide="2"></span>
+      <span class="nav-dot" data-slide="3"></span>
+      <span class="nav-dot" data-slide="4"></span>
+      <span class="nav-dot" data-slide="5"></span>
+      <span class="nav-dot" data-slide="6"></span>
+      <span class="nav-dot" data-slide="7"></span>
+      <span class="nav-dot" data-slide="8"></span>
+      <span class="nav-dot" data-slide="9"></span>
+      <span class="nav-dot" data-slide="10"></span>
+    </div>
+  </div>
+</section>
+
+  <section class="contact-section">
+    <div class="contact-container">
+      <div class="contact-left">
+        <div class="contact-info">
+          <p class="contact-label">CONTACT</p>
+          <h2 class="contact-title">Contact our friendly team today.</h2>
+          <p class="contact-description">
+            If you would like to arrange an appointment with us to discuss a potential project, or if you have a question about what we do, please get in touch with us today and we'll be more than happy to help you.
+          </p>
+          
+          <div class="office-info">
+            <h3 class="office-title">US HEAD OFFICE</h3>
+            <div class="office-details">
+              <div class="office-item">
+                <svg class="office-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Foster City, CA</span>
+              </div>
+              <div class="office-item">
+                <svg class="office-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="M3 7l9 6 9-6"></path>
+                </svg>
+                <span>mossodemolition@gmail.com</span>
+              </div>
+              <div class="office-item">
+                <svg class="office-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span>(650)880-5416</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="contact-right">
+        <div class="contact-form-wrapper">
+         <form class="contact-form" id="contactFormHome" 
+      action="https://formsubmit.co/kaifkhanrock2@email.com" method="POST">
+  
+  <input type="hidden" name="_subject" value="New Homepage Contact - MOSSO Demolition">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_template" value="table">
+  <input type="text" name="_honey" style="display:none">
+  
+  <input type="text" name="name" placeholder="Your Name" class="form-input" required>
+  <input type="email" name="email" placeholder="Your Email" class="form-input" required>
+  <input type="text" name="address" placeholder="Address to Project" class="form-input" required>
+
+  <textarea name="message" placeholder="Your text" class="form-textarea" rows="5" required></textarea>
+  
+  <button type="submit" class="submit-btn">Submit</button>
+</form>
+        </div>
+      </div>
+    </div>
+    
+    <div class="service-area-section">
+      <h3 class="service-area-title">SERVICE AREA</h3>
+      <div class="map-container">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d403165.8524488785!2d-122.68378255!3d37.757815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808f7e3dadc07dff%3A0xdcde68f6a0bd8e69!2sSan%20Francisco%20Bay%20Area%2C%20CA!5e0!3m2!1sen!2sus!4v1699999999999!5m2!1sen!2sus" 
+          width="100%" 
+          height="450" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-section">
+    <div class="footer-top-banner">
+      <p class="footer-banner-text">Junk Removal and Dumpster Rental Services to the entire Bay Area</p>
+    </div>
+    
+    <div class="footer-container">
+      <div class="footer-left">
+        <div class="footer-logo">
+          <div class="logo-wrapper">
+            <span class="logo-mosso"><img src="assets/91f9305650ed512f3ef0c66f76d79a5e9d5f319f.webp" alt=""></span>
+          </div>
+        </div>
+        
+        <p class="footer-tagline">
+Leading Demolition Company Serving Foster City, San Mateo, Belmont, San Carlos, Redwood City, Burlingame, Millbrae, Hillsborough, Palo Alto, Menlo Park, Daly City, South San Francisco, and the Greater Bay Area.        </p>
+        
+        <div class="footer-social">
+          <a href="https://www.instagram.com/mossodemolition/" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/mossodemolition/" class="social-link"><i class="fab fa-facebook"></i></a>
+          <a href="https://youtube.com/@mossodemolition?si=y2ImmklP--AJ08hv" class="social-link"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-center">
+        <div class="footer-contact">
+          <div class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3" fill="#ff6600"></circle>
+            </svg>
+            <span>Foster City, CA</span>
+          </div>
+          <div class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="M3 7l9 6 9-6" fill="none" stroke="#ff6600" stroke-width="2"></path>
+            </svg>
+            <span>mossodemolition@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>(650)880-5416</span>
+          </div>
+        </div>
+        
+        <div class="footer-divider"></div>
+      </div>
+      
+      <div class="footer-right">
+        <h3 class="footer-cta-title">Let's build a future together with us !</h3>
+        <p class="footer-cta-subtitle">Subscribe to our news and get a discount on the first service.</p>
+        
+        <div class="footer-newsletter">
+          <input type="email" placeholder="Email" class="newsletter-input">
+          <button class="newsletter-btn">START NOW</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <nav class="footer-nav">
+        <a href="#" class="footer-nav-link active">HOME</a>
+        <a href="demolition.html" class="footer-nav-link">DEMOLITION</a>
+        <a href="dumpster-rental.html" class="footer-nav-link">DUMPSTER RENTAL</a>
+        <a href="booking.html" class="footer-nav-link">BOOKING</a>
+        <a href="contact.html" class="footer-nav-link">CONTACT</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Navigation Script
+    document.addEventListener('DOMContentLoaded', function() {
+      
+      // Header scroll effect
+      const header = document.querySelector('header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+      
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const navMenu = document.getElementById('navMenu');
+      const body = document.body;
+      
+      if (mobileMenuBtn && navMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenuBtn.classList.toggle('active');
+          navMenu.classList.toggle('active');
+          body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+        });
+        
+        // Close menu when clicking a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenuBtn.classList.remove('active');
+            navMenu.classList.remove('active');
+            body.style.overflow = '';
+          });
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+          if (!navMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+            mobileMenuBtn.classList.remove('active');
+            navMenu.classList.remove('active');
+            body.style.overflow = '';
+          }
+        });
+      }
+      
+      // Counter animation
+      const counters = document.querySelectorAll('.counter');
+      if (counters.length > 0) {
+        let countersAnimated = false;
+        const animateCounters = () => {
+          counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const increment = target / 200;
+            let count = 0;
+            
+            const updateCount = () => {
+              count += increment;
+              if (count < target) {
+                counter.innerText = Math.ceil(count);
+                setTimeout(updateCount, 10);
+              } else {
+                counter.innerText = target + '+';
+              }
+            };
+            updateCount();
+          });
+        };
+        
+        const counterSection = document.querySelector('.help-stats');
+        if (counterSection) {
+          const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !countersAnimated) {
+              animateCounters();
+              countersAnimated = true;
+            }
+          }, { threshold: 0.5 });
+          observer.observe(counterSection);
+        }
+      }
+      
+      // Newsletter subscription
+      const newsletterBtn = document.querySelector('.newsletter-btn');
+      const newsletterInput = document.querySelector('.newsletter-input');
+      
+      if (newsletterBtn && newsletterInput) {
+        newsletterBtn.addEventListener('click', () => {
+          const email = newsletterInput.value;
+          if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            newsletterBtn.textContent = 'SUBSCRIBED!';
+            newsletterBtn.style.background = '#28a745';
+            newsletterBtn.style.borderColor = '#28a745';
+            
+            setTimeout(() => {
+              newsletterInput.value = '';
+              newsletterBtn.textContent = 'START NOW';
+              newsletterBtn.style.background = '';
+              newsletterBtn.style.borderColor = '';
+            }, 2000);
+          } else {
+            alert('Please enter a valid email address');
+          }
+        });
+      }
+      
+      // Form handling
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const submitBtn = this.querySelector('.submit-btn');
+          const originalText = submitBtn.innerHTML;
+          
+          submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+          submitBtn.disabled = true;
+          
+          setTimeout(() => {
+            submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Sent Successfully!';
+            submitBtn.style.background = '#28a745';
+            
+            setTimeout(() => {
+              contactForm.reset();
+              submitBtn.innerHTML = originalText;
+              submitBtn.style.background = '';
+              submitBtn.disabled = false;
+              alert('Thank you for contacting us! We will get back to you soon.');
+            }, 2000);
+          }, 1500);
+        });
+      }
+      
+      // File upload
+      const fileInput = document.getElementById('fileUpload');
+      const fileUploadBtn = document.querySelector('.file-upload-btn');
+      
+      if (fileInput && fileUploadBtn) {
+        fileUploadBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', function() {
+          if (this.files && this.files[0]) {
+            const fileName = this.files[0].name;
+            const fileSize = (this.files[0].size / 1024 / 1024).toFixed(2);
+            
+            if (fileSize > 10) {
+              alert('File size exceeds 10MB limit');
+              this.value = '';
+            } else {
+              fileUploadBtn.innerHTML = `<i class="fas fa-check-circle"></i> ${fileName}`;
+            }
+          }
+        });
+      }
+      
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+      
+      // Scroll animations
+      const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+      
+      document.querySelectorAll('.info-box, .info-img').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'all 0.6s ease';
+        observer.observe(el);
+      });
+    });
+    // Enhanced Testimonial Slider Script
+document.addEventListener('DOMContentLoaded', function() {
+  const testimonials = document.querySelectorAll('.testimonial-card');
+  const dots = document.querySelectorAll('.nav-dot');
+  const prevBtn = document.getElementById('prevTestimonial');
+  const nextBtn = document.getElementById('nextTestimonial');
+  
+  let currentSlide = 0;
+  let autoSlideInterval;
+  let isTransitioning = false;
+  
+  // Function to show specific testimonial with smooth transition
+  function showTestimonial(index) {
+    if (isTransitioning) return;
+    isTransitioning = true;
+    
+    // Remove active class from all
+    testimonials.forEach((testimonial, i) => {
+      testimonial.classList.remove('active', 'prev');
+      if (i < index) {
+        testimonial.classList.add('prev');
+      }
+    });
+    dots.forEach(dot => dot.classList.remove('active'));
+    
+    // Add active class to current with delay for smooth animation
+    setTimeout(() => {
+      testimonials[index].classList.add('active');
+      dots[index].classList.add('active');
+      currentSlide = index;
+      
+      // Reset transition lock
+      setTimeout(() => {
+        isTransitioning = false;
+      }, 700);
+    }, 50);
+  }
+  
+  // Next testimonial
+  function nextTestimonial() {
+    if (isTransitioning) return;
+    currentSlide = (currentSlide + 1) % testimonials.length;
+    showTestimonial(currentSlide);
+  }
+  
+  // Previous testimonial
+  function prevTestimonial() {
+    if (isTransitioning) return;
+    currentSlide = (currentSlide - 1 + testimonials.length) % testimonials.length;
+    showTestimonial(currentSlide);
+  }
+  
+  // Auto slide with configurable interval
+  function startAutoSlide() {
+    stopAutoSlide();
+    autoSlideInterval = setInterval(nextTestimonial, 6000);
+  }
+  
+  function stopAutoSlide() {
+    if (autoSlideInterval) {
+      clearInterval(autoSlideInterval);
+    }
+  }
+  
+  // Event listeners for navigation buttons
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      nextTestimonial();
+      stopAutoSlide();
+      startAutoSlide();
+    });
+  }
+  
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      prevTestimonial();
+      stopAutoSlide();
+      startAutoSlide();
+    });
+  }
+  
+  // Dot navigation with animation
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+      if (index !== currentSlide && !isTransitioning) {
+        showTestimonial(index);
+        stopAutoSlide();
+        startAutoSlide();
+      }
+    });
+    
+    // Add hover effect
+    dot.addEventListener('mouseenter', () => {
+      if (!dot.classList.contains('active')) {
+        dot.style.transform = 'scale(1.2)';
+      }
+    });
+    
+    dot.addEventListener('mouseleave', () => {
+      dot.style.transform = 'scale(1)';
+    });
+  });
+  
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      prevTestimonial();
+      stopAutoSlide();
+      startAutoSlide();
+    } else if (e.key === 'ArrowRight') {
+      nextTestimonial();
+      stopAutoSlide();
+      startAutoSlide();
+    }
+  });
+  
+  // Enhanced Touch/Swipe support for mobile
+  let touchStartX = 0;
+  let touchEndX = 0;
+  let touchStartTime = 0;
+  const minSwipeDistance = 50;
+  const maxSwipeTime = 300;
+  
+  const testimonialSlider = document.getElementById('testimonialSlider');
+  
+  if (testimonialSlider) {
+    testimonialSlider.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartTime = Date.now();
+    }, { passive: true });
+    
+    testimonialSlider.addEventListener('touchmove', (e) => {
+      // Prevent default to stop page scrolling during swipe
+      if (Math.abs(e.changedTouches[0].screenX - touchStartX) > 10) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+    
+    testimonialSlider.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, { passive: true });
+  }
+  
+  function handleSwipe() {
+    const swipeDistance = touchEndX - touchStartX;
+    const swipeTime = Date.now() - touchStartTime;
+    
+    // Check if swipe is valid (distance and time)
+    if (Math.abs(swipeDistance) > minSwipeDistance && swipeTime < maxSwipeTime) {
+      if (swipeDistance < 0) {
+        // Swipe left - next
+        nextTestimonial();
+      } else {
+        // Swipe right - previous
+        prevTestimonial();
+      }
+      stopAutoSlide();
+      startAutoSlide();
+    }
+  }
+  
+  // Pause on hover/touch
+  const wrapper = document.querySelector('.testimonials-wrapper');
+  if (wrapper) {
+    wrapper.addEventListener('mouseenter', stopAutoSlide);
+    wrapper.addEventListener('mouseleave', startAutoSlide);
+    
+    // For touch devices
+    wrapper.addEventListener('touchstart', stopAutoSlide, { passive: true });
+    wrapper.addEventListener('touchend', () => {
+      setTimeout(startAutoSlide, 3000);
+    }, { passive: true });
+  }
+  
+  // Intersection Observer for animation on scroll
+  const testimonialSection = document.querySelector('.testimonial-section');
+  if (testimonialSection) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Start auto-slide when section becomes visible
+          startAutoSlide();
+        } else {
+          // Stop auto-slide when section is not visible
+          stopAutoSlide();
+        }
+      });
+    }, { threshold: 0.2 });
+    
+    observer.observe(testimonialSection);
+  }
+  
+  // Visibility change handler (pause when tab is not active)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopAutoSlide();
+    } else {
+      const testimonialSection = document.querySelector('.testimonial-section');
+      const rect = testimonialSection?.getBoundingClientRect();
+      const isVisible = rect && rect.top < window.innerHeight && rect.bottom > 0;
+      if (isVisible) {
+        startAutoSlide();
+      }
+    }
+  });
+  
+  // Add smooth scroll progress indicator
+  function addProgressIndicator() {
+    const nav = document.querySelector('.testimonial-nav');
+    if (nav) {
+      const progress = document.createElement('div');
+      progress.className = 'slide-progress';
+      progress.style.cssText = `
+        position: absolute;
+        bottom: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0%;
+        height: 2px;
+        background: linear-gradient(90deg, #f58220, #ff6600);
+        transition: width 6s linear;
+      `;
+      nav.appendChild(progress);
+      
+      return progress;
+    }
+    return null;
+  }
+  
+  // Initialize and start
+  if (testimonials.length > 0) {
+    showTestimonial(0);
+  }
+});
+  </script>
+</body>
+</html>
